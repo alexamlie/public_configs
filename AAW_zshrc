@@ -1,0 +1,66 @@
+
+bindkey "\e[1;3C" forward-word  # Option + Right Arrow
+bindkey "\e[1;3D" backward-word # Option + Left Arrow
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home
+export PATH=$JAVA_HOME/bin:$PATH
+export PATH=$HOME/.local/bin:$PATH
+# export PATH=/Users/aamliewolf/src/cellranger-10.0.0:$PATH
+
+autoload -U select-word-style
+select-word-style bash
+
+# export CLICOLOR=1
+
+export LC_ALL=en_US.UTF-8
+export LANG=en_US.UTF-8
+
+export WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
+
+export LSCOLORS=GxFxCxDxBxegedabagacad
+
+# export PS1="\[\033[01;32m\]\u@\h \[\033[01;34m\]\w\n$ \[\033[0m\]"
+PS1='%B%F{green}%n@%M%b%b %F{yellow}%D %t %B%F{magenta}%~%b'$'\n''$ %f'
+
+# Setting term color and other stuff:
+export TERM=xterm-color
+export EDITOR=emacs
+alias emacs='/Applications/Emacs.app/Contents/MacOS/Emacs -nw'
+alias ls="ls -G"
+alias e="emacs"
+alias ll="ls -alFh"
+alias lessx="less -X"
+alias lth='ls -t | head'
+
+colnames () {
+    awk -F$'\t' 'NR==1{for(i=1; i<=NF; i++) {print i, $i}}' $1
+}
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/Users/aamliewolf/miniforge3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/Users/aamliewolf/miniforge3/etc/profile.d/conda.sh" ]; then
+        . "/Users/aamliewolf/miniforge3/etc/profile.d/conda.sh"
+    else
+        export PATH="/Users/aamliewolf/miniforge3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+
+
+# >>> mamba initialize >>>
+# !! Contents within this block are managed by 'mamba shell init' !!
+export MAMBA_EXE='/Users/aamliewolf/miniforge3/bin/mamba';
+export MAMBA_ROOT_PREFIX='/Users/aamliewolf/miniforge3';
+__mamba_setup="$("$MAMBA_EXE" shell hook --shell zsh --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__mamba_setup"
+else
+    alias mamba="$MAMBA_EXE"  # Fallback on help from mamba activate
+fi
+unset __mamba_setup
+# <<< mamba initialize <<<
+export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"
